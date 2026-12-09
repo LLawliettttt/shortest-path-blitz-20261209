@@ -59,6 +59,8 @@ def main():
         seen = [0] * n
         done = [0] * n
         mark = 0
+        heappop_local = heappop
+        heappush_local = heappush
         for s, qlist in by_src.items():
             targets = set()
             for _, t in qlist:
@@ -70,7 +72,7 @@ def main():
             found = {}
             remaining = len(targets)
             while heap and remaining:
-                d, u = heappop(heap)
+                d, u = heappop_local(heap)
                 if d != dist[u] or done[u] == mark:
                     continue
                 done[u] = mark
@@ -84,7 +86,7 @@ def main():
                     if seen[v] != mark or nd < dist[v]:
                         seen[v] = mark
                         dist[v] = nd
-                        heappush(heap, (nd, v))
+                        heappush_local(heap, (nd, v))
             for i, t in qlist:
                 d = found.get(t)
                 if d is not None:
